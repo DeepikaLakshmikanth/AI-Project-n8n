@@ -1,0 +1,170 @@
+{
+  "name": "Send_TC",
+  "nodes": [
+    {
+      "parameters": {
+        "promptType": "={{ $json.output }}",
+        "text": "",
+        "options": {
+          "systemMessage": "You have to basically read the excel file which has all the testcase written and email it to the email Id that has been provided using the tool Gmail"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -48,
+        -48
+      ],
+      "id": "ee4095d6-2001-4a21-b139-3a5f97292d10",
+      "name": "AI Agent1- Send Testcase"
+    },
+    {
+      "parameters": {
+        "sendTo": "deepika.fplon@gmail.com",
+        "subject": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Subject', ``, 'string') }}",
+        "message": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message', ``, 'string') }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.2,
+      "position": [
+        304,
+        96
+      ],
+      "id": "8753e5ab-085b-4e29-b041-bc7b06b27c2a",
+      "name": "Send a message in Gmail",
+      "webhookId": "9ae2699e-c85e-4f96-9704-c388d3760482",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "oTDJKy7Xnuf38EZ2",
+          "name": "Gmail OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1DXS0oiOXVeDNDlYaOOpac5xd_LwPIBgnOlc-E9j-tdQ",
+          "mode": "list",
+          "cachedResultName": "Testcase_Generated",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1DXS0oiOXVeDNDlYaOOpac5xd_LwPIBgnOlc-E9j-tdQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1DXS0oiOXVeDNDlYaOOpac5xd_LwPIBgnOlc-E9j-tdQ/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        128,
+        144
+      ],
+      "id": "9f4e442f-3110-47d8-876a-351ee4109f6b",
+      "name": "Get row(s) in sheet in Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "rWf1508qnV9BPmiJ",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-safeguard-20b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        -48,
+        192
+      ],
+      "id": "3bc61bde-0bbf-42a2-a491-9312fe66d7df",
+      "name": "Groq Chat Model1",
+      "credentials": {
+        "groqApi": {
+          "id": "XmVyCnRHrR4fBd8y",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -224,
+        -48
+      ],
+      "id": "8c68080b-0ca9-4418-9c43-47cb07fa0659",
+      "name": "When chat message received",
+      "webhookId": "405f3d34-8550-4ee8-8025-013e3ad3d570"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Send a message in Gmail": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent1- Send Testcase",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet in Google Sheets": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent1- Send Testcase",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent1- Send Testcase",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent1- Send Testcase",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "b480b432-de8e-4d8d-9e0b-32adc1ca607d",
+  "meta": {
+    "instanceId": "207c6b5ce1439470a20bd8374caf7b7147d65fcfb003fbaa1713005ee42cef28"
+  },
+  "id": "OfLUzT28VlDYiJyE",
+  "tags": []
+}

@@ -1,0 +1,168 @@
+{
+  "name": "AI_2X_03_OllamaAgent",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -816,
+        -64
+      ],
+      "id": "d6aa8dee-6b24-4f7a-84b2-02fa3e36d093",
+      "name": "When chat message received",
+      "webhookId": "92e1a246-2ddc-4f7c-be88-3818bea75dee"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "You are helpful assistant , use the tool to create a bug"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -608,
+        -64
+      ],
+      "id": "0be92805-d13e-4faa-b5e0-f243b3ce1496",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": "gemma3:12b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOllama",
+      "typeVersion": 1,
+      "position": [
+        -704,
+        144
+      ],
+      "id": "acd67a73-2326-4bc0-9a31-28ae06c46be9",
+      "name": "Ollama Chat Model",
+      "credentials": {
+        "ollamaApi": {
+          "id": "bVea7V8hGRdcakm0",
+          "name": "Ollama account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "contextWindowLength": 10
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        -560,
+        144
+      ],
+      "id": "9d7067b6-3cc3-4254-b7a7-5ebe7eef21a1",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "project": {
+          "__rl": true,
+          "value": "10000",
+          "mode": "list",
+          "cachedResultName": "EMART"
+        },
+        "issueType": {
+          "__rl": true,
+          "value": "10003",
+          "mode": "list",
+          "cachedResultName": "Task"
+        },
+        "summary": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Summary', ``, 'string') }}",
+        "additionalFields": {
+          "description": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Description', ``, 'string') }}"
+        }
+      },
+      "type": "n8n-nodes-base.jiraTool",
+      "typeVersion": 1,
+      "position": [
+        -368,
+        128
+      ],
+      "id": "c96f4bb6-aede-4197-90e7-d1bb880e7706",
+      "name": "Create an issue in Jira Software",
+      "credentials": {
+        "jiraSoftwareCloudApi": {
+          "id": "olCFJKL7hsZzWYZD",
+          "name": "Jira SW Cloud account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ollama Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create an issue in Jira Software": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "584b5b94-dfbd-4a54-b368-540eff437744",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "207c6b5ce1439470a20bd8374caf7b7147d65fcfb003fbaa1713005ee42cef28"
+  },
+  "id": "8MDXhCH5DX6eiv9t",
+  "tags": [
+    {
+      "updatedAt": "2026-04-05T15:34:35.454Z",
+      "createdAt": "2026-04-05T15:34:35.454Z",
+      "id": "9IqKAkcOwJ5I4CQZ",
+      "name": "2x agent"
+    }
+  ]
+}

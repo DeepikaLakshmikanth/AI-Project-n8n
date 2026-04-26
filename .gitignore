@@ -1,0 +1,136 @@
+# n8n AI Project - .gitignore
+
+# ============================================================
+# Operating System Files
+# ============================================================
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# Linux
+*~
+
+# ============================================================
+# Environment & Secrets
+# ============================================================
+.env
+.env.*
+.env.local
+.env.development
+.env.test
+.env.production
+*.pem
+*.key
+secrets.json
+credentials.json
+
+# ============================================================
+# Node.js / npm
+# ============================================================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.npm
+.yarn/
+
+# ============================================================
+# n8n Specific
+# ============================================================
+# n8n local data and encryption keys - NEVER commit these
+.n8n/
+n8n-data/
+database.sqlite
+n8n.log
+*.sqlite
+*.sqlite3
+
+# n8n workflow exports with sensitive credentials embedded
+# (Add specific files here if they contain API keys or tokens)
+
+# ============================================================
+# Python
+# ============================================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+*.egg-info/
+dist/
+build/
+*.egg
+pip-log.txt
+pip-delete-this-directory.txt
+
+# ============================================================
+# IDE & Editor Files
+# ============================================================
+# VS Code
+.vscode/
+*.code-workspace
+
+# JetBrains IDEs
+.idea/
+*.iml
+*.iws
+
+# Sublime Text
+*.sublime-workspace
+*.sublime-project
+
+# Vim / Neovim
+*.swp
+*.swo
+Session.vim
+
+# ============================================================
+# Logs & Temporary Files
+# ============================================================
+logs/
+*.log
+*.tmp
+*.temp
+*.bak
+*.cache
+
+# ============================================================
+# Build / Distribution
+# ============================================================
+dist/
+build/
+out/
+.next/
+.nuxt/
+
+# ============================================================
+# Docker
+# ============================================================
+.dockerignore
+docker-compose.override.yml
+
+# ============================================================
+# Miscellaneous
+# ============================================================
+*.zip
+*.tar.gz
+*.rar
+coverage/
+.nyc_output/
